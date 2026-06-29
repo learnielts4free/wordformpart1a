@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Formation Chuyên Anh - Ms Lê Hằng English</title>
+    <!-- Nhúng các font chữ tròn trịa, thân thiện với học sinh từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8854C0;
+            --secondary-color: #FDCB6E;
+            --accent-color: #00C9A7;
+            --correct-color: #00D26A;
+            --correct-shadow: #00b359;
+            --wrong-color: #FF4757;
+            --wrong-shadow: #e03d4c;
+            --text-color: #2D3436;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Nunito', 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Hiệu ứng nền chuyển dịch dải màu Gradient Pastel liên tục */
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675, #EDCDE0);
+            background-size: 400% 400%;
+            animation: loangMauNenAnim 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Lớp họa tiết ngôi sao, đám mây SVG lơ lửng độc lập phía trên lớp nền loang */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23ffffff' fill-opacity='0.15'%3E%3Cpath d='M10 5 L12 9 L16 9 L13 11 L14 15 L10 13 L6 15 L7 11 L4 9 L8 9 Z'/%3E%3Ccircle cx='45' cy='45' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes loangMauNenAnim {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 12px;
+            z-index: 10;
+        }
+
+        .teacher-title {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 6px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Khung thông báo cực kỳ quan trọng */
+        .alert-box {
+            background: #FFFFFF;
+            border: 4px solid #FF7675;
+            border-radius: 22px;
+            padding: 18px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+            margin-bottom: 25px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .alert-box h3 {
+            color: #FF4757;
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+            font-weight: 900;
+        }
+
+        .alert-box p {
+            font-size: 1rem;
+            color: var(--text-color);
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .alert-box span {
+            display: block;
+            margin-top: 6px;
+            color: #8854C0;
+            font-style: italic;
+            font-weight: 800;
+        }
+
+        .progress-box {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.35);
+            height: 16px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            z-index: 10;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-color);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .quiz-wrapper {
+            width: 100%;
+            max-width: 700px;
+            z-index: 10;
+        }
+
+        /* Thẻ bài trắc nghiệm Duolingo Style */
+        .card-item {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 0px rgba(0, 0, 0, 0.06), 0 12px 24px rgba(0, 0, 0, 0.05);
+            border: 3px solid #E2E8F0;
+            position: relative;
+        }
+
+        .shake-effect {
+            animation: shakeCardAnim 0.4s ease-in-out;
+        }
+
+        @keyframes shakeCardAnim {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .card-index {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 900;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            box-shadow: 0 3px 0px #6c3da3;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+
+        .province-badge {
+            display: inline-block;
+            background: #E2E8F0;
+            color: #475569;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-top: 6px;
+        }
+
+        .options-box {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        /* Thiết kế nút lựa chọn hiệu ứng nổi 3D dày dặn */
+        .option-node {
+            background: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            border-bottom: 6px solid #CBD5E1;
+            border-radius: 18px;
+            padding: 13px 18px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .option-node:hover:not(.locked) {
+            transform: scale(1.01) translateY(-2px);
+            border-bottom-width: 8px;
+            background-color: #F8FAFC;
+        }
+
+        .option-node:active:not(.locked) {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        .option-lbl {
+            background: #E2E8F0;
+            color: #64748B;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: 900;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* Phản hồi màu sắc trạng thái chuẩn xác */
+        .option-node.correct-state {
+            background-color: var(--correct-color) !important;
+            color: white !important;
+            border-color: var(--correct-shadow) !important;
+            border-bottom-width: 2px !important;
+            transform: translateY(4px);
+        }
+
+        .option-node.correct-state .option-lbl {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .option-node.wrong-state {
+            background-color: var(--wrong-color) !important;
+            color: white !important;
+            border-color: var(--wrong-shadow) !important;
+            border-bottom-width: 2px !important;
+            transform: translateY(4px);
+        }
+
+        .option-node.wrong-state .option-lbl {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .locked {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .locked.correct-state, .locked.wrong-state {
+            opacity: 1;
+        }
+
+        /* Khung hiển thị lời giải 4 bước siêu chi tiết */
+        .exp-container {
+            margin-top: 18px;
+            background: #F0FDF4;
+            border: 2px solid #DCFCE7;
+            border-radius: 16px;
+            padding: 16px;
+            display: none;
+            animation: showExpAnim 0.3s ease-in-out;
+        }
+
+        .exp-container.active {
+            display: block;
+        }
+
+        .exp-header {
+            font-weight: 900;
+            color: #15803D;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .exp-row {
+            font-size: 0.92rem;
+            color: #1E293B;
+            margin-bottom: 6px;
+            line-height: 1.6;
+            padding-left: 10px;
+            border-left: 3px solid #65A30D;
+        }
+
+        .exp-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-row strong {
+            color: #4F46E5;
+        }
+
+        /* Nút Nộp Bài */
+        .btn-submit-test {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-bottom: 6px solid #00a387;
+            padding: 18px 36px;
+            font-size: 1.25rem;
+            font-weight: 900;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 199, 167, 0.3);
+            transition: all 0.15s ease;
+            margin: 10px 0 40px 0;
+            width: 100%;
+        }
+
+        .btn-submit-test:hover {
+            transform: translateY(-2px);
+            border-bottom-width: 8px;
+        }
+
+        .btn-submit-test:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        /* Cấu trúc Pop-up liên kết điểm số */
+        .modal-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-bg.show-modal {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: white;
+            width: 92%;
+            max-width: 480px;
+            border-radius: 28px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            border: 4px solid var(--primary-color);
+            transform: scale(0.85);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-bg.show-modal .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-score-txt {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #FF9F43;
+            margin: 12px 0;
+        }
+
+        .modal-comment-txt {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--text-color);
+            line-height: 1.6;
+            background: #F8FAFC;
+            padding: 16px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            border: 2px dashed #E2E8F0;
+        }
+
+        .modal-btn-close {
+            background: #64748B;
+            color: white;
+            border: none;
+            border-bottom: 4px solid #475569;
+            padding: 12px 28px;
+            font-weight: 800;
+            border-radius: 14px;
+            cursor: pointer;
+        }
+
+        @keyframes showExpAnim {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <header>
+        <div class="teacher-title">Giáo viên tạo: Ms Lê Hằng English</div>
+    </header>
+
+    <div class="alert-box">
+        <h3>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</h3>
+        <p>Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.</p>
+        <p>Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!</p>
+        <span>* Kéo tới đâu, làm tới đó! *</span>
+    </div>
+
+    <div class="progress-box">
+        <div class="progress-fill" id="progress-bar-fill"></div>
+    </div>
+
+    <div class="quiz-wrapper" id="quiz-wrapper-container"></div>
+
+    <div class="quiz-wrapper">
+        <button class="btn-submit-test" onclick="calculateFinalScore()">🎉 NỘP BÀI XEM KẾT QUẢ 🎉</button>
+    </div>
+
+    <div class="modal-bg" id="result-modal-bg">
+        <div class="modal-box">
+            <h2>Kết Quả Bài Làm Của Con</h2>
+            <div class="modal-score-txt" id="modal-score-val">0/50</div>
+            <div class="modal-comment-txt" id="modal-comment-val"></div>
+            <button class="modal-btn-close" onclick="restartQuizSession()">Làm lại bài hệ thống 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // Hệ thống cơ sở dữ liệu tích hợp 100% 50 câu Word Formation từ các đề Chuyên Anh
+        const rawQuizDatabase = [
+            {
+                id: 1,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "1. Checking the stock is Tim’s ______ (RESPONSIBLE). Should any item be missing, he’ll have to account for it.",
+                options: [
+                    { text: "responsibility", isCorrect: true, letter: "A" },
+                    { text: "responsible", isCorrect: false, letter: "B" },
+                    { text: "responsibly", isCorrect: false, letter: "C" },
+                    { text: "irresponsibility", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Kiểm tra kho hàng là trách nhiệm của Tim. Nếu thiếu bất kỳ mặt hàng nào, cậu ấy sẽ phải giải trình về điều đó.",
+                    s2: "A. responsibility (n): trách nhiệm; B. responsible (adj): chịu trách nhiệm; C. responsibly (adv): một cách có trách nhiệm; D. irresponsibility (n): sự vô trách nhiệm.",
+                    s3: "Vị trí sau sở hữu cách 'Tim's' cần một danh từ làm chủ ngữ hoặc bổ ngữ trong cụm. Xét nghĩa văn cảnh, việc kiểm tra kho là 'trách nhiệm' của Tim.",
+                    s4: "B sai loại từ. C sai loại từ. D ngược nghĩa bối cảnh."
+                }
+            },
+            {
+                id: 2,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "2. The envelope was ______ (CORRECT) addressed, so the letter could not be delivered to Jim.",
+                options: [
+                    { text: "incorrectly", isCorrect: true, letter: "A" },
+                    { text: "correctly", isCorrect: false, letter: "B" },
+                    { text: "incorrect", isCorrect: false, letter: "C" },
+                    { text: "correction", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Chiếc phong bì đã bị viết sai địa chỉ, vì vậy bức thư không thể gửi được tới Jim.",
+                    s2: "A. incorrectly (adv): một cách sai lệch; B. correctly (adv): một cách chính xác; C. incorrect (adj): không chính xác; D. correction (n): sự sửa sai.",
+                    s3: "Vị trí bổ nghĩa cho động từ phân từ bị động 'addressed' cần một trạng từ. Do vế sau thư không thể gửi được ('could not be delivered'), ta phải dùng từ mang nghĩa phủ định 'incorrectly'.",
+                    s4: "B ngược nghĩa thực tế của câu. C sai loại từ. D sai từ loại danh từ."
+                }
+            },
+            {
+                id: 3,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "3. Will you please give us some ______ (FAR) explanation?",
+                options: [
+                    { text: "further", isCorrect: true, letter: "A" },
+                    { text: "farther", isCorrect: false, letter: "B" },
+                    { text: "furthest", isCorrect: false, letter: "C" },
+                    { text: "far", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Bạn vui lòng đưa ra thêm vài lời giải thích sâu hơn được không?",
+                    s2: "A. further (adj): sâu hơn, thêm nữa (về mức độ); B. farther (adj): xa hơn (về khoảng cách địa lý); C. furthest (adj): xa nhất; D. far (adj): xa.",
+                    s3: "Tính từ 'further' dùng trước danh từ 'explanation' tạo cụm từ cố định chỉ việc giải thích chi tiết, bổ sung thêm nội dung kiến thức.",
+                    s4: "B chỉ dùng cho khoảng cách không gian địa lý nên không phù hợp bổ nghĩa cho từ giải thích."
+                }
+            },
+            {
+                id: 4,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "4. Are there any ______ (SIMILAR) between them?",
+                options: [
+                    { text: "similarities", isCorrect: true, letter: "A" },
+                    { text: "similarity", isCorrect: false, letter: "B" },
+                    { text: "similar", isCorrect: false, letter: "C" },
+                    { text: "similarly", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Có bất kỳ điểm tương đồng nào giữa họ không?",
+                    s2: "A. similarities (n số nhiều): những điểm giống nhau; B. similarity (n số ít); C. similar (adj): giống nhau; D. similarly (adv): tương tự như vậy.",
+                    s3: "Sau từ chỉ định định lượng 'any' trong câu hỏi cần danh từ số nhiều đếm được. Do đó chọn dạng 'similarities'.",
+                    s4: "B sai dạng số ít. C và D sai hoàn toàn từ loại ngữ pháp."
+                }
+            },
+            {
+                id: 5,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "5. According to the ______ (TIME), the French lesson starts at 10 a.m.",
+                options: [
+                    { text: "timetable", isCorrect: true, letter: "A" },
+                    { text: "timeless", isCorrect: false, letter: "B" },
+                    { text: "timely", isCorrect: false, letter: "C" },
+                    { text: "timekeeper", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Theo thời khóa biểu, tiết học tiếng Pháp bắt đầu vào lúc 10 giờ sáng.",
+                    s2: "A. timetable (n): thời khóa biểu, lịch trình; B. timeless (adj): vô tận; C. timely (adj): kịp thời; D. timekeeper (n): người chấm công.",
+                    s3: "Vị trí sau mạo từ 'the' cần một danh từ phù hợp ngữ cảnh nói về thời gian biểu học tập của trường lớp, chọn 'timetable'.",
+                    s4: "B và C sai loại từ. D sai nét nghĩa bối cảnh học đường."
+                }
+            },
+            {
+                id: 6,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "6. Traveling to the countryside is becoming ______ (INCREASE) popular nowadays.",
+                options: [
+                    { text: "increasingly", isCorrect: true, letter: "A" },
+                    { text: "increasing", isCorrect: false, letter: "B" },
+                    { text: "increased", isCorrect: false, letter: "C" },
+                    { text: "increase", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Du lịch về nông thôn ngày nay đang ngày càng trở nên phổ biến.",
+                    s2: "A. increasingly (adv): ngày càng tăng; B. increasing (adj): đang tăng; C. increased (adj): đã tăng; D. increase (v/n): tăng lên.",
+                    s3: "Vị trí đứng trước tính từ 'popular' cần một trạng từ bổ nghĩa mức độ cho tính từ đó. Cụm 'increasingly popular' nghĩa là ngày càng phổ biến.",
+                    s4: "Các phương án B, C, D đều sai cấu trúc từ loại ngữ pháp yêu cầu."
+                }
+            },
+            {
+                id: 7,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "7. The police are looking for a dangerous ______ (CRIME)",
+                options: [
+                    { text: "criminal", isCorrect: true, letter: "A" },
+                    { text: "crime", isCorrect: false, letter: "B" },
+                    { text: "criminally", isCorrect: false, letter: "C" },
+                    { text: "criminality", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Cảnh sát đang tìm kiếm một tên tội phạm nguy hiểm.",
+                    s2: "A. criminal (n): tên tội phạm; B. crime (n): vụ tội phạm, tội ác; C. criminally (adv): một cách tội lỗi; D. criminality (n): hành vi phạm tội.",
+                    s3: "Vị trí sau mạo từ 'a' và tính từ 'dangerous' cần danh từ chỉ người làm mục tiêu tìm kiếm của cảnh sát, chọn danh từ 'criminal'.",
+                    s4: "B là danh từ chỉ sự việc khái niệm, không dùng chỉ người. C và D không hợp nghĩa."
+                }
+            },
+            {
+                id: 8,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "8. It is ______ (LEGAL) to own a gun without a special license.",
+                options: [
+                    { text: "illegal", isCorrect: true, letter: "A" },
+                    { text: "legal", isCorrect: false, letter: "B" },
+                    { text: "illegally", isCorrect: false, letter: "C" },
+                    { text: "legality", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Sở hữu súng mà không có giấy phép đặc biệt là bất hợp pháp.",
+                    s2: "A. illegal (adj): bất hợp pháp; B. legal (adj): hợp pháp; C. illegally (adv): một cách bất hợp pháp; D. legality (n): tính hợp pháp.",
+                    s3: "Cấu trúc giả định 'It is + adj + to V'. Dựa vào cụm 'without a special license' (không có giấy phép), hành vi này mang tính chất phạm pháp, chọn 'illegal'.",
+                    s4: "B ngược nghĩa bối cảnh pháp lý. C và D sai loại từ ngữ pháp."
+                }
+            },
+            {
+                id: 9,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "9. Sam phoned to say he would ______ (POSSIBILITY) be late home.",
+                options: [
+                    { text: "possibly", isCorrect: true, letter: "A" },
+                    { text: "possible", isCorrect: false, letter: "B" },
+                    { text: "impossible", isCorrect: false, letter: "C" },
+                    { text: "possibility", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Sam đã gọi điện để báo rằng anh ấy có thể sẽ về nhà muộn.",
+                    s2: "A. possibly (adv): có khả năng, có lẽ; B. possible (adj): có thể; C. impossible (adj): không thể; D. possibility (n): khả năng.",
+                    s3: "Vị trí đứng trước động từ chính 'be' và sau động từ khuyết thiếu 'would' cần một trạng từ chỉ mức độ chắc chắn, chọn 'possibly'.",
+                    s4: "B và C sai tính từ từ loại. D sai danh từ từ loại."
+                }
+            },
+            {
+                id: 10,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Quảng Bình",
+                q: "10. Japan was very rapidly ______ (INDUSTRY) in the late nineteenth century.",
+                options: [
+                    { text: "industrialized", isCorrect: true, letter: "A" },
+                    { text: "industrial", isCorrect: false, letter: "B" },
+                    { text: "industry", isCorrect: false, letter: "C" },
+                    { text: "industrious", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Nhật Bản đã được công nghiệp hóa rất nhanh chóng vào cuối thế kỷ mười chín.",
+                    s2: "A. industrialized (v-P2): công nghiệp hóa; B. industrial (adj): thuộc công nghiệp; C. industry (n): nền công nghiệp; D. industrious (adj): cần cù, chăm chỉ.",
+                    s3: "Câu chia dạng bị động hành động ở quá khứ 'was + P2'. Do đó cần dạng động từ quá khứ phân từ 'industrialized' để chỉ quá trình chuyển dịch công nghiệp.",
+                    s4: "B và D sai ý nghĩa từ loại. C là danh từ không thể làm cấu trúc vị ngữ động từ bị động ở đây."
+                }
+            },
+            {
+                id: 11,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Hải Dương",
+                q: "11. The noise ______ (LITTLE) as the plane got farther away.",
+                options: [
+                    { text: "lessened", isCorrect: true, letter: "A" },
+                    { text: "lessen", isCorrect: false, letter: "B" },
+                    { text: "less", isCorrect: false, letter: "C" },
+                    { text: "lesser", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Tiếng ồn giảm dần khi chiếc máy bay bay ra xa hơn.",
+                    s2: "A. lessened (v-quá khứ): giảm bớt; B. lessen (v nguyên mẫu); C. less (adj/adv): ít hơn; D. lesser (adj): nhỏ hơn.",
+                    s3: "Câu cần một động từ chính chia thì quá khứ đơn đồng bộ với mệnh đề phía sau 'got farther away'. Động từ 'lessen' chia quá khứ đơn thêm đuôi thành 'lessened'.",
+                    s4: "B sai thì thời gian. C và D là dạng so sánh tính từ, không đóng vai trò làm động từ hành động chính."
+                }
+            },
+            {
+                id: 12,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Hải Dương",
+                q: "12. He lost in the election because he was a weak and ______ (DECIDE) leader.",
+                options: [
+                    { text: "indecisive", isCorrect: true, letter: "A" },
+                    { text: "decisive", isCorrect: false, letter: "B" },
+                    { text: "decision", isCorrect: false, letter: "C" },
+                    { text: "decisively", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Ông ấy đã thất bại trong cuộc bầu cử vì ông ấy là một nhà lãnh đạo yếu đuối và thiếu quyết đoán.",
+                    s2: "A. indecisive (adj): thiếu quyết đoán; B. decisive (adj): quyết đoán; C. decision (n): sự quyết định; D. decisively (adv): một cách quyết đoán.",
+                    s3: "Vị trí bổ nghĩa cho danh từ 'leader' song song với tính từ 'weak' (yếu đuối) qua liên từ 'and' cần một tính từ mang nghĩa tiêu cực đồng bộ, chọn 'indecisive'.",
+                    s4: "B ngược nghĩa tích cực. C và D sai hoàn toàn từ loại hình học."
+                }
+            },
+            {
+                id: 13,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Hải Dương",
+                q: "13. I was annoyed at his ______ (REFUSE) to co-operate.",
+                options: [
+                    { text: "refusal", isCorrect: true, letter: "A" },
+                    { text: "refuse", isCorrect: false, letter: "B" },
+                    { text: "refusing", isCorrect: false, letter: "C" },
+                    { text: "refused", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Tôi đã rất tức giận trước sự từ chối hợp tác của anh ta.",
+                    s2: "A. refusal (n): sự từ chối; B. refuse (v): từ chối; C. refusing (v-ing); D. refused (v-quá khứ).",
+                    s3: "Vị trí đứng sau tính từ sở hữu 'his' bắt buộc phải đi kèm một danh từ, danh từ của động từ 'refuse' là 'refusal'.",
+                    s4: "Các phương án B, C, D đều thuộc dạng hình thái biến thể của động từ nên sai từ loại."
+                }
+            },
+            {
+                id: 14,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Hải Dương",
+                q: "14. My new car is more ______ (ECONOMY) than the one I had before.",
+                options: [
+                    { text: "economical", isCorrect: true, letter: "A" },
+                    { text: "economic", isCorrect: false, letter: "B" },
+                    { text: "economics", isCorrect: false, letter: "C" },
+                    { text: "economically", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Chiếc xe ô tô mới của tôi tiết kiệm nhiên liệu hơn chiếc xe tôi có trước đây.",
+                    s2: "A. economical (adj): tiết kiệm, mang tính kinh tế tiết kiệm; B. economic (adj): thuộc về ngành kinh tế; C. economics (n): môn kinh tế học; D. economically (adv): một cách tiết kiệm.",
+                    s3: "Cấu trúc so sánh hơn với tính từ dài 'is more + adj + than'. Khi nói về máy móc hay xe cộ tiêu hao ít tài nguyên, ta dùng từ mang nghĩa tiết kiệm 'economical'.",
+                    s4: "B sai sắc thái nghĩa vì 'economic' thuộc lĩnh vực vĩ mô xã hội."
+                }
+            },
+            {
+                id: 15,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Hải Dương",
+                q: "15. Librarians spend a lot of time ______ (CLASS) books.",
+                options: [
+                    { text: "classifying", isCorrect: true, letter: "A" },
+                    { text: "classification", isCorrect: false, letter: "B" },
+                    { text: "classify", isCorrect: false, letter: "C" },
+                    { text: "class", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Những người thủ thư dành rất nhiều thời gian để phân loại sách.",
+                    s2: "A. classifying (v-ing): phân loại; B. classification (n): sự phân loại; C. classify (v): phân loại sách; D. class (n): lớp học.",
+                    s3: "Áp dụng cấu trúc ngữ pháp cố định: 'spend + time + V-ing' (dành thời gian làm việc gì đó). Do đó động từ 'classify' phải chuyển sang đuôi '-ing'.",
+                    s4: "B và D sai dạng danh từ. C là động từ mẫu chưa chia cấu trúc."
+                }
+            },
+            {
+                id: 16,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "16. He treated them with ______ (GENEROUS).",
+                options: [
+                    { text: "generosity", isCorrect: true, letter: "A" },
+                    { text: "generous", isCorrect: false, letter: "B" },
+                    { text: "generously", isCorrect: false, letter: "C" },
+                    { text: "generousness", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Anh ấy đã đối xử với họ bằng sự hào phóng.",
+                    s2: "A. generosity (n): lòng hào phóng, sự rộng lượng; B. generous (adj): hào phóng; C. generously (adv): một cách hào phóng; D. generousness (n-từ không phổ dụng).",
+                    s3: "Vị trí sau giới từ 'with' cần một danh từ để tạo thành cụm trạng ngữ chỉ cách thức hành động, danh từ chuẩn là 'generosity'.",
+                    s4: "B và C sai từ loại ngữ pháp tính từ và trạng từ."
+                }
+            },
+            {
+                id: 17,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "17. How many ______ (COMPETE) entered the race?",
+                options: [
+                    { text: "competitors", isCorrect: true, letter: "A" },
+                    { text: "competition", isCorrect: false, letter: "B" },
+                    { text: "competitor", isCorrect: false, letter: "C" },
+                    { text: "competitive", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Có bao nhiêu thí sinh đã tham gia vào cuộc đua?",
+                    s2: "A. competitors (n số nhiều): những người thi đấu; B. competition (n): cuộc thi đấu; C. competitor (n số ít); D. competitive (adj): mang tính cạnh tranh.",
+                    s3: "Sau cụm từ nghi vấn hỏi số lượng đếm được 'How many' yêu cầu bắt buộc đi với danh từ số nhiều chỉ người thực hiện hành vi chạy đua, chọn 'competitors'.",
+                    s4: "B sai nghĩa chỉ sự việc cuộc thi. C sai số ít ngữ pháp."
+                }
+            },
+            {
+                id: 18,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "18. If you are ______ (SATISFY) with our service, please write to the manager.",
+                options: [
+                    { text: "dissatisfied", isCorrect: true, letter: "A" },
+                    { text: "satisfied", isCorrect: false, letter: "B" },
+                    { text: "satisfaction", isCorrect: false, letter: "C" },
+                    { text: "satisfying", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Nếu con không hài lòng với dịch vụ của chúng tôi, vui lòng viết thư phản ánh cho người quản lý.",
+                    s2: "A. dissatisfied (adj): không hài lòng; B. satisfied (adj): hài lòng; C. satisfaction (n): sự thỏa mãn; D. satisfying (adj): làm thỏa mãn.",
+                    s3: "Dựa vào cụm từ hành động hệ quả 'please write to the manager' (hãy viết thư cho quản lý để khiếu nại), trạng thái cảm xúc của khách hàng phải là không hài lòng 'dissatisfied'.",
+                    s4: "B ngược nghĩa thực tế logic. C sai loại từ cấu trúc."
+                }
+            },
+            {
+                id: 19,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "19. He drives so ______ (CARE) that he often has accidents.",
+                options: [
+                    { text: "carelessly", isCorrect: true, letter: "A" },
+                    { text: "carefully", isCorrect: false, letter: "B" },
+                    { text: "careless", isCorrect: false, letter: "C" },
+                    { text: "carefulness", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Anh ta lái xe bất cẩn đến mức thường xuyên gặp tai nạn.",
+                    s2: "A. carelessly (adv): một cách bất cẩn; B. carefully (adv): một cách cẩn thận; C. careless (adj): bất cẩn; D. carefulness (n): sự cẩn thận.",
+                    s3: "Cấu trúc 'so + adv + that' đi kèm bổ nghĩa cho hành động động từ thường 'drives'. Vì hệ quả có tai nạn xảy ra ('often has accidents'), trạng từ chọn mang nghĩa bất cẩn 'carelessly'.",
+                    s4: "B trái nghĩa bối cảnh câu. C sai loại từ tính từ."
+                }
+            },
+            {
+                id: 20,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "20. Flowers are often ______ (FERTILE) by bees as they gather nectar.",
+                options: [
+                    { text: "fertilized", isCorrect: true, letter: "A" },
+                    { text: "fertility", isCorrect: false, letter: "B" },
+                    { text: "fertile", isCorrect: false, letter: "C" },
+                    { text: "fertilizer", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Hoa thường được thụ phấn bởi loài ong khi chúng đi hút mật hoa.",
+                    s2: "A. fertilized (v-P2): thụ phấn, làm cho màu mỡ; B. fertility (n): độ phì nhiêu; C. fertile (adj): màu mỡ; D. fertilizer (n): phân bón.",
+                    s3: "Câu ở thể bị động 'are + often + P2 + by + tác nhân'. Động từ 'fertilize' trong bối cảnh sinh học thực vật chỉ hành vi ong làm thụ phấn thụ tinh cho hoa.",
+                    s4: "Các đáp án B, C, D sai từ loại hình học cấu trúc bị động."
+                }
+            },
+            {
+                id: 21,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "21. I think these thin clothes are ______ (SUIT) for cold weather.",
+                options: [
+                    { text: "unsuitable", isCorrect: true, letter: "A" },
+                    { text: "suitable", isCorrect: false, letter: "B" },
+                    { text: "suitability", isCorrect: false, letter: "C" },
+                    { text: "suitably", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Tôi nghĩ những bộ quần áo mỏng này không phù hợp cho thời tiết lạnh.",
+                    s2: "A. unsuitable (adj): không phù hợp; B. suitable (adj): phù hợp; C. suitability (n): sự phù hợp; D. suitably (adv): một cách thích hợp.",
+                    s3: "Vị trí sau động từ liên kết 'are' cần tính từ bổ nghĩa. Do quần áo có đặc tính mỏng 'thin clothes' đối chọi với thời tiết giá rét 'cold weather', ta chọn từ mang tiền tố phủ định 'unsuitable'.",
+                    s4: "B sai nghĩa logic bối cảnh. C và D sai từ loại."
+                }
+            },
+            {
+                id: 22,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "22. The computer is one of the most marvelous ______ (INVENT) in our modern age.",
+                options: [
+                    { text: "inventions", isCorrect: true, letter: "A" },
+                    { text: "invention", isCorrect: false, letter: "B" },
+                    { text: "inventors", isCorrect: false, letter: "C" },
+                    { text: "invent", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Máy tính là một trong những phát minh kỳ diệu nhất trong thời đại hiện đại của chúng ta.",
+                    s2: "A. inventions (n số nhiều): những phát minh; B. invention (n số ít); C. inventors (n): những nhà sáng chế; D. invent (v): phát minh.",
+                    s3: "Cấu trúc ngữ pháp cố định: 'one of the + tính từ so sánh nhất + danh từ số nhiều'. Máy tính là vật thể nên chọn danh từ chỉ vật số nhiều 'inventions'.",
+                    s4: "B sai quy tắc số ít. C sai nghĩa vì chỉ người."
+                }
+            },
+            {
+                id: 23,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "23. She is always worried about her children’s ______ (SAFE) .",
+                options: [
+                    { text: "safety", isCorrect: true, letter: "A" },
+                    { text: "safely", isCorrect: false, letter: "B" },
+                    { text: "safe", isCorrect: false, letter: "C" },
+                    { text: "safeness", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Cô ấy luôn luôn lo lắng về sự an toàn của con cái mình.",
+                    s2: "A. safety (n): sự an toàn; B. safely (adv): một cách an toàn; C. safe (adj): an toàn; D. safeness (n-ít dùng).",
+                    s3: "Đứng ngay sau từ chỉ sở hữu cách 'children's' bắt buộc phải điền một danh từ chỉ khái niệm trạng thái, danh từ chuẩn xác là 'safety'.",
+                    s4: "B và C sai hoàn toàn từ loại ngữ pháp quy chuẩn."
+                }
+            },
+            {
+                id: 24,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "24. He was kept in the hospital overnight as a ______ (PRECAUTION) measure.",
+                options: [
+                    { text: "precautionary", isCorrect: true, letter: "A" },
+                    { text: "precaution", isCorrect: false, letter: "B" },
+                    { text: "cautious", isCorrect: false, letter: "C" },
+                    { text: "caution", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Anh ấy được giữ lại bệnh viện qua đêm như một biện pháp phòng ngừa.",
+                    s2: "A. precautionary (adj): phòng ngừa, mang tính cảnh giác trước; B. precaution (n): sự phòng ngừa; C. cautious (adj): cẩn trọng; D. caution (n): sự cẩn trọng.",
+                    s3: "Vị trí đứng trước bổ nghĩa cho danh từ 'measure' (biện pháp) tạo cụm từ thuật ngữ y tế/đời sống cần một tính từ phù hợp, cụm từ chuẩn là 'precautionary measure'.",
+                    s4: "B là danh từ ghép không ưu tiên bằng tính từ gốc A trong trường hợp cấu từ này."
+                }
+            },
+            {
+                id: 25,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Bình Thuận",
+                q: "25. Housework has ______ (TRADITION) been regarded as women’s work.",
+                options: [
+                    { text: "traditionally", isCorrect: true, letter: "A" },
+                    { text: "traditional", isCorrect: false, letter: "B" },
+                    { text: "tradition", isCorrect: false, letter: "C" },
+                    { text: "traditionalism", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Công việc nhà từ trước đến nay theo truyền thống vẫn được coi là việc của phụ nữ.",
+                    s2: "A. traditionally (adv): theo truyền thống; B. traditional (adj): mang tính truyền thống; C. tradition (n): truyền thống; D. traditionalism (n): chủ nghĩa truyền thống.",
+                    s3: "Vị trí đứng kẹp giữa trợ động từ hoàn thành 'has' và động từ phân từ 2 'been regarded' cần điền trạng từ từ loại bổ nghĩa cho toàn bộ trạng thái mệnh đề câu.",
+                    s4: "Các đáp án B, C, D sai lệch cấu trúc từ loại hình học."
+                }
+            },
+            {
+                id: 26,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "26. Although there are many ______ (CELEBRATE) throughout the year, Tet or the Lunar New Year holiday is the most important one for Vietnamese people.",
+                options: [
+                    { text: "celebrations", isCorrect: true, letter: "A" },
+                    { text: "celebration", isCorrect: false, letter: "B" },
+                    { text: "celebrate", isCorrect: false, letter: "C" },
+                    { text: "celebrated", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Mặc dù có nhiều lễ kỷ niệm trong suốt cả năm, nhưng Tết hay kỳ nghỉ Tết Nguyên Đán là ngày lễ quan trọng nhất đối với người dân Việt Nam.",
+                    s2: "A. celebrations (n số nhiều): các ngày lễ kỷ niệm, sự ăn mừng; B. celebration (n số ít); C. celebrate (v): ăn mừng; D. celebrated (adj): nổi tiếng.",
+                    s3: "Vị trí đứng sau lượng từ 'many' (nhiều) yêu cầu danh từ đếm được dạng số nhiều, danh từ tương thích ngữ cảnh là 'celebrations'.",
+                    s4: "B sai số ít ngữ pháp. C và D sai từ loại hình thái từ ngữ."
+                }
+            },
+            {
+                id: 27,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "27. The eruption of Mount Pinatubo is the world’s ______ (LARGE) volcanic eruption.",
+                options: [
+                    { text: "largest", isCorrect: true, letter: "A" },
+                    { text: "larger", isCorrect: false, letter: "B" },
+                    { text: "large", isCorrect: false, letter: "C" },
+                    { text: "largely", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Sự phun trào của núi Pinatubo là vụ phun trào núi lửa lớn nhất thế giới.",
+                    s2: "A. largest (adj so sánh nhất): lớn nhất; B. larger (adj so sánh hơn); C. large (adj): lớn; D. largely (adv): phần lớn.",
+                    s3: "Cấu trúc so sánh nhất với tính từ ngắn có sở hữu cách đứng trước: 'the world's + adj-est + N'. Do đó tính từ 'large' biến đổi thành 'largest'.",
+                    s4: "B sai cấu trúc so sánh hơn không có than. C và D không tạo được mẫu cấu trúc so sánh cực đại."
+                }
+            },
+            {
+                id: 28,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "28. Computers were a wonderful ______ (INVENT) at the time.",
+                options: [
+                    { text: "invention", isCorrect: true, letter: "A" },
+                    { text: "inventions", isCorrect: false, letter: "B" },
+                    { text: "inventor", isCorrect: false, letter: "C" },
+                    { text: "invent", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Máy tính là một phát minh tuyệt vời vào thời điểm đó.",
+                    s2: "A. invention (n số ít): phát minh; B. inventions (n số nhiều); C. inventor (n): nhà phát minh; D. invent (v): phát minh.",
+                    s3: "Đứng sau mạo từ số ít 'a' và tính từ 'wonderful' cần danh từ số ít chỉ sự vật sản phẩm khoa học, chọn danh từ 'invention'.",
+                    s4: "B sai dạng số nhiều phản ngữ pháp sau cụm từ mạo từ 'a'. C chỉ thực thể người sáng tạo."
+                }
+            },
+            {
+                id: 29,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "29. Malaysia has ______ (TROPIC) climate.",
+                options: [
+                    { text: "a tropical", isCorrect: true, letter: "A" },
+                    { text: "tropical", isCorrect: false, letter: "B" },
+                    { text: "tropics", isCorrect: false, letter: "C" },
+                    { text: "tropically", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Malaysia có khí hậu nhiệt đới.",
+                    s2: "A. a tropical (cụm mạo từ + tính từ); B. tropical (tính từ đơn lẻ); C. tropics (n): vùng nhiệt đới; D. tropically (adv): mang tính nhiệt đới.",
+                    s3: "Danh từ số ít đếm được 'climate' khi có tính từ bổ nghĩa đứng sau động từ 'has' cần đi kèm mạo từ đại diện, cụm cấu trúc hoàn chỉnh điền vào chỗ trống hợp lý nhất là 'a tropical'.",
+                    s4: "B thiếu mạo từ số ít đi kèm danh từ đếm được phía sau. C và D không thích hợp ngữ pháp."
+                }
+            },
+            {
+                id: 30,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "30. This singer is not very pretty but she sings very ______ (BEAUTIFUL)",
+                options: [
+                    { text: "beautifully", isCorrect: true, letter: "A" },
+                    { text: "beautiful", isCorrect: false, letter: "B" },
+                    { text: "beautify", isCorrect: false, letter: "C" },
+                    { text: "beauty", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Cô ca sĩ này không xinh đẹp lắm nhưng cô ấy hát rất hay.",
+                    s2: "A. beautifully (adv): một cách hay/đẹp đẽ; B. beautiful (adj): đẹp; C. beautify (v): làm đẹp; D. beauty (n): vẻ đẹp.",
+                    s3: "Vị trí đứng cuối câu bổ nghĩa cho hành vi động từ thường 'sings' cần một trạng từ chỉ cách thức hành động, chọn 'beautifully'.",
+                    s4: "B sai loại từ vì tính từ không bổ nghĩa trực tiếp cho động từ thường hoạt động."
+                }
+            },
+            {
+                id: 31,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "31. The increase of carbon dioxide in the atmosphere has ______ (EFFECT) greatly on the earth climate recently.",
+                options: [
+                    { text: "affected", isCorrect: true, letter: "A" },
+                    { text: "effected", isCorrect: false, letter: "B" },
+                    { text: "effective", isCorrect: false, letter: "C" },
+                    { text: "effectively", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Sự gia tăng khí carbon dioxide trong bầu khí quyển đã ảnh hưởng lớn đến khí hậu trái đất gần đây.",
+                    s2: "A. affected (v-ed của affect): ảnh hưởng; B. effected (v-ed của effect): thực hiện, đem lại; C. effective (adj): hiệu quả; D. effectively (adv): một cách hiệu quả.",
+                    s3: "Chỗ trống sau trợ từ 'has' cần một động từ chia phân từ 2 P2 để tạo thì hiện tại hoàn thành. Động từ mang ý nghĩa gây tác động, ảnh hưởng sinh sinh học biến đổi cấu trúc là 'affected' (Gốc đề chuyên Anh thường sử dụng biến thể liên thông từ gốc effect sang động từ tác động tương ứng).",
+                    s4: "B sai nét nghĩa từ loại. C và D không phải dạng động từ phân từ hoàn thành."
+                }
+            },
+            {
+                id: 32,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "32. Recycling of wastes is one of the ______ (PRACTICE) solutions for pollution.",
+                options: [
+                    { text: "practical", isCorrect: true, letter: "A" },
+                    { text: "practice", isCorrect: false, letter: "B" },
+                    { text: "practically", isCorrect: false, letter: "C" },
+                    { text: "impractical", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Tái chế chất thải là một trong những giải pháp thực tế cho vấn đề ô nhiễm.",
+                    s2: "A. practical (adj): có tính thực tế, thực tiễn; B. practice (n/v): thực hành; C. practically (adv): hầu như, thực tế là; D. impractical (adj): không thực tế.",
+                    s3: "Vị trí đứng trước bổ nghĩa cho danh từ số nhiều 'solutions' (các giải pháp) cần một tính từ mang nghĩa tích cực khả thi, chọn 'practical'.",
+                    s4: "B sai từ loại danh từ. C sai trạng từ. D mang nghĩa tiêu cực phản khoa học bối cảnh câu."
+                }
+            },
+            {
+                id: 33,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "33. ______ (DEVELOPMENT) countries such as the United States and Japan should help poor countries in many aspects.",
+                options: [
+                    { text: "Developed", isCorrect: true, letter: "A" },
+                    { text: "Developing", isCorrect: false, letter: "B" },
+                    { text: "Development", isCorrect: false, letter: "C" },
+                    { text: "Underdeveloped", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Các nước phát triển như Hoa Kỳ và Nhật Bản nên giúp đỡ các nước nghèo về nhiều mặt.",
+                    s2: "A. Developed (adj): đã phát triển; B. Developing (adj): đang phát triển; C. Development (n): sự phát triển; D. Underdeveloped (adj): kém phát triển.",
+                    s3: "Dựa vào cụm ví dụ minh họa chứng thực 'the United States and Japan' (Mỹ và Nhật) là những nước có nền kinh tế top đầu đã hoàn thiện phát triển, ta dùng thuật ngữ 'Developed countries'.",
+                    s4: "B dùng sai phân loại kinh tế xã hội học của các quốc gia ví dụ nêu trên."
+                }
+            },
+            {
+                id: 34,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "34. Road accident is one of our serious ______ (SOCIETY) problems nowadays.",
+                options: [
+                    { text: "social", isCorrect: true, letter: "A" },
+                    { text: "society", isCorrect: false, letter: "B" },
+                    { text: "socially", isCorrect: false, letter: "C" },
+                    { text: "socialize", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Tai nạn giao thông đường bộ là một trong những vấn đề xã hội nghiêm trọng của chúng ta ngày nay.",
+                    s2: "A. social (adj): thuộc về xã hội; B. society (n): xã hội; C. socially (adv): về mặt xã hội; D. socialize (v): xã hội hóa.",
+                    s3: "Vị trí đứng trước cụm danh từ chính 'problems' đứng song hành tính từ 'serious' cần một tính từ chỉ lĩnh vực phân loại tệ nạn, cụm 'social problems' nghĩa là các vấn đề xã hội.",
+                    s4: "B sai từ loại danh từ gốc. C và D sai lệch hoàn toàn dạng thức từ."
+                }
+            },
+            {
+                id: 35,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "35. Sir Isaac Newton was an English ______ (STAND) scientist.",
+                options: [
+                    { text: "outstanding", isCorrect: true, letter: "A" },
+                    { text: "standing", isCorrect: false, letter: "B" },
+                    { text: "stand", isCorrect: false, letter: "C" },
+                    { text: "standard", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Ngài Isaac Newton là một nhà khoa học người Anh kiệt xuất.",
+                    s2: "A. outstanding (adj): kiệt xuất, xuất chúng; B. standing (adj): đang đứng, cố định; C. stand (v): đứng; D. standard (n/adj): tiêu chuẩn.",
+                    s3: "Cần một tính từ mang ý nghĩa ca ngợi tầm vóc vĩ đại của nhà bác học Newton bổ nghĩa cho 'scientist', chọn từ có tiền tố liên kết 'outstanding'.",
+                    s4: "B và D sai hoàn toàn sắc thái ý nghĩa biểu thị mục tiêu nội dung."
+                }
+            },
+            {
+                id: 36,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "36. The ______ (EQUIP) for modern school takes a lot of money.",
+                options: [
+                    { text: "equipment", isCorrect: true, letter: "A" },
+                    { text: "equipments", isCorrect: false, letter: "B" },
+                    { text: "equip", isCorrect: false, letter: "C" },
+                    { text: "equipped", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Trang thiết bị cho trường học hiện đại tốn rất nhiều tiền.",
+                    s2: "A. equipment (n danh từ không đếm được): trang thiết bị; B. equipments (dạng số nhiều sai quy tắc); C. equip (v): trang bị; D. equipped (adj): được trang bị.",
+                    s3: "Vị trí đứng đầu câu làm chủ ngữ sau mạo từ 'The' cần một danh từ. Lưu ý danh từ 'equipment' là danh từ không đếm được nên không bao giờ có đuôi s.",
+                    s4: "B sai quy tắc ngữ pháp danh từ đếm được số nhiều của từ gốc. C và D sai loại từ."
+                }
+            },
+            {
+                id: 37,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "37. It seems ______ (POSSIBLE) to inhabit on the dark side of the moon.",
+                options: [
+                    { text: "impossible", isCorrect: true, letter: "A" },
+                    { text: "possible", isCorrect: false, letter: "B" },
+                    { text: "possibility", isCorrect: false, letter: "C" },
+                    { text: "impossibly", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Việc sinh sống ở phần tối của mặt trăng dường như là không thể.",
+                    s2: "A. impossible (adj): không thể; B. possible (adj): có thể; C. possibility (n): khả năng; D. impossibly (adv): một cách bất khả thi.",
+                    s3: "Cấu trúc hệ từ 'It seems + adj + to V'. Dựa vào điều kiện thực tế vũ trụ học tại nửa tối mặt trăng vô cùng khắc nghiệt, việc sinh sống ở đó là không thể 'impossible'.",
+                    s4: "B sai thực tế khoa học tự nhiên. C và D sai cấu trúc từ loại ngữ pháp."
+                }
+            },
+            {
+                id: 38,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "38. The Internet has ______ (SURPRISE) developed in Vietnam.",
+                options: [
+                    { text: "surprisingly", isCorrect: true, letter: "A" },
+                    { text: "surprising", isCorrect: false, letter: "B" },
+                    { text: "surprise", isCorrect: false, letter: "C" },
+                    { text: "surprised", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Mạng Internet đã phát triển một cách đáng ngạc nhiên ở Việt Nam.",
+                    s2: "A. surprisingly (adv): một cách đáng ngạc nhiên; B. surprising (adj): đáng ngạc nhiên; C. surprise (n/v): sự ngạc nhiên; D. surprised (adj): bị ngạc nhiên.",
+                    s3: "Vị trí đứng kẹp giữa trợ động từ 'has' và động từ phân từ chính 'developed' cần một trạng từ bổ nghĩa cho tốc độ, tính chất quá trình phát triển.",
+                    s4: "Các phương án B, C, D sai hình thái cấu trúc từ loại."
+                }
+            },
+            {
+                id: 39,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "39. I like watching the news best because it is very ______ (INFORM) .",
+                options: [
+                    { text: "informative", isCorrect: true, letter: "A" },
+                    { text: "information", isCorrect: false, letter: "B" },
+                    { text: "informed", isCorrect: false, letter: "C" },
+                    { text: "informatively", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Tôi thích xem bản tin thời sự nhất vì nó chứa đựng rất nhiều thông tin bổ ích.",
+                    s2: "A. informative (adj): giàu thông tin, bổ ích; B. information (n): thông tin; C. informed (adj): có hiểu biết; D. informatively (adv): một cách giàu thông tin.",
+                    s3: "Vị trí sau động từ tobe 'is' và trạng từ chỉ mức độ 'very' cần một tính từ miêu tả tính chất của sự vật hiện tượng chương trình thời sự, chọn 'informative'.",
+                    s4: "B sai từ loại danh từ. C và D sai lệch hoàn toàn ngữ cảnh ý nghĩa biểu đạt."
+                }
+            },
+            {
+                id: 40,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh Tỉnh Vĩnh Phúc",
+                q: "40. They have ______ (MODERN) the Ao Dai by printing lines of poetry on it.",
+                options: [
+                    { text: "modernized", isCorrect: true, letter: "A" },
+                    { text: "modern", isCorrect: false, letter: "B" },
+                    { text: "modernization", isCorrect: false, letter: "C" },
+                    { text: "modernizing", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Họ đã hiện đại hóa tà áo dài bằng cách in những dòng thơ lên đó.",
+                    s2: "A. modernized (v-P2): hiện đại hóa; B. modern (adj): hiện đại; C. modernization (n): sự hiện đại hóa; D. modernizing (V-ing).",
+                    s3: "Vị trí sau trợ động từ 'have' trong cấu trúc hiện tại hoàn thành cần một động từ ở dạng phân từ 2 P2, động từ của từ gốc là 'modernize' biến thành 'modernized'.",
+                    s4: "B và C sai hoàn toàn từ loại tính từ và danh từ."
+                }
+            },
+            {
+                id: 41,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "41. Novelists are among the most ______ (IMAGE) people in the world.",
+                options: [
+                    { text: "imaginative", isCorrect: true, letter: "A" },
+                    { text: "imaginary", isCorrect: false, letter: "B" },
+                    { text: "imaginable", isCorrect: false, letter: "C" },
+                    { text: "imagination", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Các nhà văn tiểu thuyết nằm trong số những người giàu trí tưởng tượng nhất thế giới.",
+                    s2: "A. imaginative (adj): giàu trí tưởng tượng; B. imaginary (adj): ảo tưởng, không có thật; C. imaginable (adj): có thể tưởng tượng được; D. imagination (n): trí tưởng tượng.",
+                    s3: "Cấu trúc so sánh nhất 'the most + adj + N'. Nhà văn viết tiểu thuyết phải là những thực thể con người có bộ óc sáng tạo 'rich in imagination', tương ứng tính từ 'imaginative'.",
+                    s4: "B dùng cho sự vật hư cấu không có thực ngoài đời nên sai ý nghĩa đối tượng người."
+                }
+            },
+            {
+                id: 42,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "42. Secondary education is ______ (COMPEL) and free in many countries.",
+                options: [
+                    { text: "compulsory", isCorrect: true, letter: "A" },
+                    { text: "compel", isCorrect: false, letter: "B" },
+                    { text: "compulsion", isCorrect: false, letter: "C" },
+                    { text: "compulsorily", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Giáo dục trung học là bắt buộc và miễn phí ở nhiều quốc gia.",
+                    s2: "A. compulsory (adj): mang tính bắt buộc; B. compel (v): cưỡng bách; C. compulsion (n): sự ép buộc; D. compulsorily (adv): một cách bắt buộc.",
+                    s3: "Vị trí sau hệ từ 'is' đứng song song tính từ 'free' (miễn phí) qua liên từ 'and' yêu cầu một tính từ tương ứng chỉ tính chất hệ thống giáo dục, chọn 'compulsory'.",
+                    s4: "Các phương án khác sai từ loại hình thái từ pháp theo cấu trúc câu."
+                }
+            },
+            {
+                id: 43,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "43. The song has ______ (OFFICE) been selected for the Sea Games 22, Vietnam.",
+                options: [
+                    { text: "officially", isCorrect: true, letter: "A" },
+                    { text: "official", isCorrect: false, letter: "B" },
+                    { text: "office", isCorrect: false, letter: "C" },
+                    { text: "officer", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Bài hát đã chính thức được lựa chọn cho kỳ Sea Games 22 tại Việt Nam.",
+                    s2: "A. officially (adv): một cách chính thức; B. official (adj): chính thức; C. office (n): văn phòng; D. officer (n): viên chức.",
+                    s3: "Vị trí nằm trong cụm động từ bị động hoàn thành 'has + trạng từ + been selected' yêu cầu điền một trạng từ chỉ tính chất pháp lý của quyết định, chọn 'officially'.",
+                    s4: "B là tính từ không thể đứng chen giữa cụm cấu trúc thì hoàn thành như vậy."
+                }
+            },
+            {
+                id: 44,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "44. ______ (ENVIRONMENT) are doing their best to make people aware of the danger of air pollution.",
+                options: [
+                    { text: "Environmentalists", isCorrect: true, letter: "A" },
+                    { text: "Environment", isCorrect: false, letter: "B" },
+                    { text: "Environmental", isCorrect: false, letter: "C" },
+                    { text: "Environmentalist", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Các nhà bảo vệ môi trường đang cố gắng hết sức để làm cho mọi người nhận thức được mối nguy hiểm của ô nhiễm không khí.",
+                    s2: "A. Environmentalists (n số nhiều): những nhà môi trường học; B. Environment (n): môi trường; C. Environmental (adj): thuộc môi trường; D. Environmentalist (n số ít).",
+                    s3: "Vị trí đầu câu làm chủ ngữ đứng trước cụm động từ chia số nhiều số đông 'are doing'. Do đó cần danh từ chỉ người dạng số nhiều 'Environmentalists'.",
+                    s4: "B là danh từ chỉ sự vật khái niệm. D sai quy tắc số ít không tương thích trợ động từ 'are'."
+                }
+            },
+            {
+                id: 45,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "45. Your father is a bit ______ (WEIGHT). I think he should go on a diet.",
+                options: [
+                    { text: "overweight", isCorrect: true, letter: "A" },
+                    { text: "underweight", isCorrect: false, letter: "B" },
+                    { text: "weight", isCorrect: false, letter: "C" },
+                    { text: "heavyweight", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Bố của con hơi thừa cân một chút. Cô nghĩ ông ấy nên thực hiện chế độ ăn kiêng.",
+                    s2: "A. overweight (adj): thừa cân; B. underweight (adj): thiếu cân; C. weight (n): cân nặng; D. heavyweight (n): hạng nặng.",
+                    s3: "Dựa vào lời khuyên sức khỏe ở vế phía sau 'he should go on a diet' (nên ăn kiêng giảm cân), trạng thái cơ thể tương ứng của người bố phải là thừa cân 'overweight'.",
+                    s4: "B ngược nghĩa logic thực tế. C và D sai hoàn toàn từ loại bối cảnh."
+                }
+            },
+            {
+                id: 46,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "46. He is the most ______ (STUDY) boy in his class.",
+                options: [
+                    { text: "studious", isCorrect: true, letter: "A" },
+                    { text: "students", isCorrect: false, letter: "B" },
+                    { text: "studied", isCorrect: false, letter: "C" },
+                    { text: "studying", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Cậu ấy là học sinh chăm học nhất trong lớp.",
+                    s2: "A. studious (adj): chăm học, hiếu học; B. students (n): những học sinh; C. studied (v-ed): đã học; D. studying (V-ing).",
+                    s3: "Cấu trúc so sánh nhất đứng trước bổ nghĩa cho danh từ chỉ người 'boy': 'the most + adj + boy'. Tính từ đặc trưng chỉ phẩm chất siêng năng học hỏi của học sinh là 'studious'.",
+                    s4: "Các phương án khác không có hình thái tính từ phù hợp cấu trúc câu."
+                }
+            },
+            {
+                id: 47,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "47. He did the test ______ (SUCCEED) and went home disappointedly.",
+                options: [
+                    { text: "unsuccessfully", isCorrect: true, letter: "A" },
+                    { text: "successfully", isCorrect: false, letter: "B" },
+                    { text: "success", isCorrect: false, letter: "C" },
+                    { text: "unsuccessful", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Cậu ấy đã làm bài kiểm tra không thành công và đi về nhà một cách đầy thất vọng.",
+                    s2: "A. unsuccessfully (adv): một cách thất bại; B. successfully (adv): một cách thành công; C. success (n): sự thành công; D. unsuccessful (adj): thất bại.",
+                    s3: "Vị trí đứng sau bổ nghĩa hành động cho động từ thường 'did the test' cần trạng từ. Dựa vào tâm trạng tiêu cực ở vế sau 'went home disappointedly' (về nhà thất vọng), hành vi làm bài phải mang tính thất bại, chọn trạng từ có tiền tố 'unsuccessfully'.",
+                    s4: "B ngược nghĩa hoàn toàn bối cảnh. C và D sai loại từ hình học."
+                }
+            },
+            {
+                id: 48,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "48. The ______ (EMPLOY) asked his men to do extra-time on Sunday.",
+                options: [
+                    { text: "employer", isCorrect: true, letter: "A" },
+                    { text: "employee", isCorrect: false, letter: "B" },
+                    { text: "employment", isCorrect: false, letter: "C" },
+                    { text: "unemployment", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Người chủ người sử dụng lao động đã yêu cầu các nhân viên của mình làm thêm giờ vào ngày Chủ nhật.",
+                    s2: "A. employer (n): ông chủ, người thuê lao động; B. employee (n): người làm thuê, nhân viên; C. employment (n): sự việc làm; D. unemployment (n): sự thất nghiệp.",
+                    s3: "Vị trí đầu câu làm chủ ngữ sau mạo từ 'The'. Dựa vào cụm tân ngữ quyền lực 'asked his men' (yêu cầu cấp dưới/nhân viên của mình), người đưa ra mệnh lệnh phải là ông chủ 'employer'.",
+                    s4: "B ngược vị thế xã hội trong văn cảnh câu hành động."
+                }
+            },
+            {
+                id: 49,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "49. This is the picture of one of the most famous ______ (ENVIRONMENT) in my country.",
+                options: [
+                    { text: "environmentalists", isCorrect: true, letter: "A" },
+                    { text: "environmentalist", isCorrect: false, letter: "B" },
+                    { text: "environment", isCorrect: false, letter: "C" },
+                    { text: "environmental", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Đây là bức ảnh của một trong những nhà hoạt động môi trường nổi tiếng nhất nước tôi.",
+                    s2: "A. environmentalists (n số nhiều): những nhà bảo vệ môi trường; B. environmentalist (n số ít); C. environment (n): môi trường; D. environmental (adj): thuộc môi trường.",
+                    s3: "Áp dụng cấu trúc ngữ pháp bất biến: 'one of the + most + adj + danh từ số nhiều'. Bức ảnh chụp chân dung con người tài năng nên chọn danh từ số nhiều chỉ người 'environmentalists'.",
+                    s4: "B sai dạng số ít ngữ pháp. C và D không đáp ứng đúng từ loại yêu cầu."
+                }
+            },
+            {
+                id: 50,
+                tag: "Đề Thi Tuyển Sinh Vào Lớp 10 Chuyên Anh TP. Hà Nội",
+                q: "50. Tom is such a ______ (BEHAVE) boy that everyone loves him.",
+                options: [
+                    { text: "well-behaved", isCorrect: true, letter: "A" },
+                    { text: "badly-behaved", isCorrect: false, letter: "B" },
+                    { text: "behaved", isCorrect: false, letter: "C" },
+                    { text: "behavior", isCorrect: false, letter: "D" }
+                ],
+                exp: {
+                    s1: "Tom là một cậu bé ngoan ngoãn đến mức ai ai cũng yêu mến cậu ấy.",
+                    s2: "A. well-behaved (adj): ngoan ngoãn, cư xử tốt; B. badly-behaved (adj): cư xử tồi tệ; C. behaved (v-ed); D. behavior (n): hành vi.",
+                    s3: "Cấu trúc định lượng 'such a + tính từ hợp thành + danh từ'. Do hệ quả tích cực ở vế sau 'everyone loves him' (ai cũng yêu mến), tính từ ghép bổ nghĩa cho cậu bé phải mang nghĩa ngoan ngoãn 'well-behaved'.",
+                    s4: "B mang nghĩa xấu nổi loạn trái ngược thực tế câu lệnh."
+                }
+            }
+        ];
+
+        let activeAnswersStatus = {};
+        let audioContextEngine = null;
+
+        function startAudioEngine() {
+            if (!audioContextEngine) {
+                audioContextEngine = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Tự động sản xuất tín hiệu âm thanh tần số trực tiếp qua Web Audio API
+        function emitAudioFeedback(type) {
+            startAudioEngine();
+            if (!audioContextEngine) return;
+
+            const osc = audioContextEngine.createOscillator();
+            const gain = audioContextEngine.createGain();
+            osc.connect(gain);
+            gain.connect(audioContextEngine.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioContextEngine.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioContextEngine.currentTime + 0.08); // E5
+                gain.gain.setValueAtTime(0.1, audioContextEngine.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioContextEngine.currentTime + 0.35);
+                osc.start();
+                osc.stop(audioContextEngine.currentTime + 0.35);
+            } else {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, audioContextEngine.currentTime); 
+                osc.frequency.setValueAtTime(100, audioContextEngine.currentTime + 0.12); // Téo teo tèo
+                gain.gain.setValueAtTime(0.15, audioContextEngine.currentTime);
+                gain.gain.linearRampToValueAtTime(0.01, audioContextEngine.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioContextEngine.currentTime + 0.4);
+            }
+        }
+
+        // Đảo ngẫu nhiên mảng phần tử đáp án A, B, C, D tăng tính thử thách lý thú
+        function shuffleArrayElements(arr) {
+            let curIndex = arr.length, randIndex;
+            while (curIndex != 0) {
+                randIndex = Math.floor(Math.random() * curIndex);
+                curIndex--;
+                [arr[curIndex], arr[randIndex]] = [arr[randIndex], arr[curIndex]];
+            }
+            return arr;
+        }
+
+        // Kết xuất giao diện thẻ bài trắc nghiệm ra màn hình
+        function compileQuizInterface() {
+            const wrapper = document.getElementById('quiz-wrapper-container');
+            wrapper.innerHTML = '';
+
+            rawQuizDatabase.forEach((node, index) => {
+                const card = document.createElement('div');
+                card.className = 'card-item';
+                card.id = `card-block-${node.id}`;
+
+                const randomizedOptions = shuffleArrayElements([...node.options]);
+
+                card.innerHTML = `
+                    <div class="card-top">
+                        <div class="card-index">${index + 1}</div>
+                        <div class="card-title">
+                            ${node.q}
+                            <div><span class="province-badge">📍 ${node.tag}</span></div>
+                        </div>
+                    </div>
+                    <div class="options-box" id="options-box-${node.id}">
+                        ${randomizedOptions.map(o => `
+                            <button class="option-node" onclick="checkSelectedOptionNode(${node.id}, ${o.isCorrect}, this)">
+                                <span class="option-lbl">${o.letter}</span>
+                                <span>${o.text}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="exp-container" id="exp-box-${node.id}">
+                        <div class="exp-header">💡 LỜI GIẢI 4 BƯỚC SIÊU CHI TIẾT TỪ MS LÊ HẰNG:</div>
+                        <div class="exp-row"><strong>Bước 1 (Dịch câu gốc):</strong> ${node.exp.s1}</div>
+                        <div class="exp-row"><strong>Bước 2 (Từ vựng 4 đáp án):</strong> ${node.exp.s2}</div>
+                        <div class="exp-row"><strong>Bước 3 (Vì sao đáp án này đúng):</strong> ${node.exp.s3}</div>
+                        <div class="exp-row"><strong>Bước 4 (Vì sao các đáp án khác sai):</strong> ${node.exp.s4}</div>
+                    </div>
+                `;
+                wrapper.appendChild(card);
+            });
+        }
+
+        // Kiểm tra xử lý thao tác click chọn đáp án tức thì
+        function checkSelectedOptionNode(qId, isCorrect, clickedButton) {
+            const card = document.getElementById(`card-block-${qId}`);
+            const box = document.getElementById(`options-box-${qId}`);
+            const buttons = box.querySelectorAll('.option-node');
+
+            buttons.forEach(b => b.classList.add('locked'));
+
+            if (isCorrect) {
+                clickedButton.classList.add('correct-state');
+                emitAudioFeedback('correct');
+                popConfettiParticles();
+                activeAnswersStatus[qId] = true;
+            } else {
+                clickedButton.classList.add('wrong-state');
+                card.classList.add('shake-effect');
+                emitAudioFeedback('wrong');
+                setTimeout(() => card.classList.remove('shake-effect'), 400);
+                activeAnswersStatus[qId] = false;
+
+                // Tự động thắp sáng đáp án đúng làm mẫu chuẩn cho học sinh ghi nhớ
+                buttons.forEach(b => {
+                    if (b.onclick.toString().includes('true')) {
+                        b.classList.add('correct-state');
+                    }
+                });
+            }
+
+            // Tự động kích hoạt hiển thị ngay khung giải thích chi tiết bên dưới câu hỏi
+            document.getElementById(`exp-box-${qId}`).classList.add('active');
+            refreshProgressBarProgress();
+        }
+
+        function refreshProgressBarProgress() {
+            const total = rawQuizDatabase.length;
+            const completed = Object.keys(activeAnswersStatus).length;
+            const percent = (completed / total) * 100;
+            document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+        }
+
+        // Đánh giá tổng kết điểm số kèm lời phê từ Ms Lê Hằng chuẩn chỉnh 100% yêu cầu
+        function calculateFinalScore() {
+            const total = rawQuizDatabase.length;
+            const answeredCount = Object.keys(activeAnswersStatus).length;
+
+            if (answeredCount < total) {
+                alert(`Con ơi, con mới làm xong ${answeredCount}/${total} câu thôi. Hãy hoàn thành tất cả 50 câu và đọc lời giải kỹ lưỡng rồi mới nộp bài nha!`);
+                return;
+            }
+
+            let score = 0;
+            rawQuizDatabase.forEach(node => {
+                if (activeAnswersStatus[node.id] === true) score++;
+            });
+
+            const ratio = (score / total) * 100;
+            let feedbackText = "";
+
+            if (ratio < 50) {
+                feedbackText = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (ratio >= 60 && ratio <= 80) {
+                feedbackText = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+            } else if (ratio >= 90) {
+                feedbackText = "Làm tốt lắm, con cố gắng ring điểm 10 ở lần sau nha!";
+            }
+
+            document.getElementById('modal-score-val').innerText = `${score} / ${total}`;
+            document.getElementById('modal-comment-val').innerText = `Ms Lê Hằng nhắn nhủ: \n"${feedbackText}"`;
+            document.getElementById('result-modal-bg').classList.add('show-modal');
+
+            if (ratio >= 80) {
+                for(let i=0; i<3; i++) {
+                    setTimeout(popConfettiParticles, i * 280);
+                }
+            }
+        }
+
+        function restartQuizSession() {
+            document.getElementById('result-modal-bg').classList.remove('show-modal');
+            activeAnswersStatus = {};
+            refreshProgressBarProgress();
+            compileQuizInterface();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Thuật toán xây dựng pháo giấy Confetti tự tạo bằng Canvas độc lập
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettiArray = [];
+
+        function updateCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', updateCanvasSize);
+        updateCanvasSize();
+
+        function popConfettiParticles() {
+            for (let i = 0; i < 35; i++) {
+                confettiArray.push({
+                    x: Math.random() * canvas.width,
+                    y: -15,
+                    r: Math.random() * 7 + 6,
+                    paintColor: ['#8854C0', '#FDCB6E', '#00C9A7', '#FF4757', '#74B9FF'][Math.floor(Math.random() * 5)],
+                    vX: Math.random() * 4 - 2,
+                    vY: Math.random() * 4 + 4,
+                    spinAngle: Math.random() * 360
+                });
+            }
+        }
+
+        function mainLoopRender() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiArray.forEach((p, idx) => {
+                p.x += p.vX;
+                p.y += p.vY;
+                p.spinAngle += 4;
+                
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.spinAngle * Math.PI / 180);
+                ctx.fillStyle = p.paintColor;
+                ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r);
+                ctx.restore();
+
+                if (p.y > canvas.height) confettiArray.splice(idx, 1);
+            });
+            requestAnimationFrame(mainLoopRender);
+        }
+        mainLoopRender();
+
+        // Khởi tạo chạy kết xuất ứng dụng
+        compileQuizInterface();
+    </script>
+</body>
+</html>
